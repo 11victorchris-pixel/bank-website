@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Sign in securely to your Vicboss Bank account." />
+    <meta name="theme-color" content="#123c35" />
+    <link rel="icon" type="image/svg+xml" href="./public/favicon.svg" />
+    <link rel="stylesheet" href="./src/css/sign-in.css" />
+    <title>Sign in | Vicboss Bank</title>
+  </head>
+  <body>
+    <main class="auth-page">
+      <section class="auth-visual" aria-label="Vicboss Bank welcome">
+        <a class="auth-brand" href="./index.html">
+          <img src="./public/logo.svg" alt="" aria-hidden="true" />
+          <span>Vicboss Bank</span>
+        </a>
+        <div class="visual-copy">
+          <p class="eyebrow">Your money, your way</p>
+          <h1>A clearer view of what is yours.</h1>
+          <p>Manage your accounts, move money, and keep your goals in sight from one calm, secure place.</p>
+        </div>
+        <p class="visual-note">Banking built for real life.</p>
+      </section>
+
+      <section class="auth-panel" aria-labelledby="sign-in-title">
+        <a class="back-link" href="./index.html">Back to Vicboss Bank</a>
+        <div class="auth-form-wrap">
+          <p class="eyebrow">Welcome back</p>
+          <h2 id="sign-in-title">Sign in to your account.</h2>
+          <p class="auth-intro">Use your online banking details to continue.</p>
+          <form id="sign-in-form">
+            <label for="sign-in-email">Email address</label>
+            <input id="sign-in-email" name="email" type="email" autocomplete="username" required />
+            <label for="sign-in-password">Password</label>
+            <div class="password-field">
+              <input id="sign-in-password" name="password" type="password" autocomplete="current-password" required />
+              <button class="password-toggle" type="button" aria-controls="sign-in-password" aria-label="Show password">Show</button>
+            </div>
+            <div class="form-options">
+              <label class="remember-option"><input type="checkbox" name="remember" /> <span>Remember me</span></label>
+              <a href="mailto:88victorchris@gmail.com?subject=Vicboss%20Bank%20password%20help">Forgot password?</a>
+            </div>
+            <button class="auth-button" type="submit">Sign in</button>
+            <p class="form-status" id="sign-in-status" role="status" aria-live="polite"></p>
+          </form>
+          <div class="auth-divider"><span>New to Vicboss Bank?</span></div>
+          <a class="outline-button" href="./index.html#banking">Open an account</a>
+          <p class="support-copy">Need help? <a href="https://wa.me/2347079057773" target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a></p>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="./src/js/sign-in.js"></script>
+  </body>
+</html>
