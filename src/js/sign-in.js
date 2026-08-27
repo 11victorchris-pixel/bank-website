@@ -31,6 +31,12 @@ whatsappButton.addEventListener('click', () => {
   if (whatsappWindow) {
     status.textContent = 'WhatsApp opened with your message ready for review.';
   } else {
-    status.innerHTML = `Popup blocked. <a href="${whatsappUrl}" target="_blank" rel="noopener noreferrer">Open WhatsApp</a> to review and send.`;
+    status.textContent = 'Popup blocked. ';
+    const fallbackLink = document.createElement('a');
+    fallbackLink.href = whatsappUrl;
+    fallbackLink.target = '_blank';
+    fallbackLink.rel = 'noopener noreferrer';
+    fallbackLink.textContent = 'Open WhatsApp';
+    status.append(fallbackLink, ' to review and send.');
   }
 });

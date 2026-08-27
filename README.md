@@ -4,7 +4,9 @@ Responsive frontend banking experience for Vicboss Bank. This project is a front
 
 ## Run Locally
 
-Open `sign-in.html` first for the intended demo flow. The form leads to the homepage after the user submits it. The homepage also redirects visitors who do not have the demo access flag.
+Start the Vite development server and open the sign-in page at `/sign-in.html` for the intended demo flow. The form leads to the homepage after the user submits it. The homepage also redirects visitors who do not have the demo access flag.
+
+For deployment, publish the generated `dist/` directory rather than the project source directory. The Vite configuration preserves the `public/` folder inside `dist/`, and the configured relative base supports deployment at a domain root or subdirectory.
 
 For the Vite workflow, install Node.js and npm, then run:
 

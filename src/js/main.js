@@ -250,7 +250,13 @@ document.querySelector('#complaint-form').addEventListener('submit', (event) => 
   if (whatsappWindow) {
     status.textContent = 'Your complaint is ready to send in WhatsApp.';
   } else {
-    status.innerHTML = `Popup blocked. <a href="${whatsappUrl}" target="_blank" rel="noopener noreferrer">Open WhatsApp</a> to send your complaint.`;
+    status.textContent = 'Popup blocked. ';
+    const fallbackLink = document.createElement('a');
+    fallbackLink.href = whatsappUrl;
+    fallbackLink.target = '_blank';
+    fallbackLink.rel = 'noopener noreferrer';
+    fallbackLink.textContent = 'Open WhatsApp';
+    status.append(fallbackLink, ' to send your complaint.');
   }
 });
 
