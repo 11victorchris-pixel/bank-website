@@ -1,0 +1,17 @@
+{
+  "name": "Vicboss Bank",
+  "short_name": "Vicboss",
+  "description": "Modern banking with a human point of view.",
+  "start_url": "../index.html",
+  "display": "standalone",
+  "background_color": "#f5f3ed",
+  "theme_color": "#123c35",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "64x64",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
