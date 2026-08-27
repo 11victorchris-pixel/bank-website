@@ -91,9 +91,9 @@
 ## Sign In
 
 - [x] Create a separate responsive sign-in page.
-- [x] Add accessible email, password, remember-me, and recovery controls.
-- [x] Add password visibility toggle behavior.
-- [x] Add frontend-only sign-in status feedback.
+- [x] Add accessible contact, reason, preferred-time, and message controls.
+- [x] Add user-reviewed WhatsApp contact routing.
+- [x] Add frontend-only access and status feedback.
 - [x] Link the homepage Sign in action to the new page.
 - [x] Verify sign-in interactions and narrow viewport layout.
 

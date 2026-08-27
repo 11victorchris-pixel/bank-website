@@ -1,16 +1,34 @@
 const form = document.querySelector('#sign-in-form');
-const password = document.querySelector('#sign-in-password');
-const passwordToggle = document.querySelector('.password-toggle');
 const status = document.querySelector('#sign-in-status');
+const whatsappButton = document.querySelector('#send-whatsapp');
 
-passwordToggle.addEventListener('click', () => {
-  const isVisible = password.type === 'text';
-  password.type = isVisible ? 'password' : 'text';
-  passwordToggle.textContent = isVisible ? 'Show' : 'Hide';
-  passwordToggle.setAttribute('aria-label', isVisible ? 'Show password' : 'Hide password');
-});
+const createWhatsAppUrl = () => {
+  const formData = new FormData(form);
+  const message = [
+    'Vicboss Bank contact request',
+    `Name: ${formData.get('name')}`,
+    `Email: ${formData.get('email')}`,
+    `Phone: ${formData.get('phone')}`,
+    `Reason: ${formData.get('reason')}`,
+    `Preferred contact time: ${formData.get('contactTime')}`,
+    `Message: ${formData.get('message')}`
+  ].join('\n');
+  return `https://wa.me/2347079057773?text=${encodeURIComponent(message)}`;
+};
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
-  status.textContent = 'Demo mode: sign-in processing is not connected to a backend yet.';
+  sessionStorage.setItem('vicboss-access', 'granted');
+  window.location.href = './index.html';
+});
+
+whatsappButton.addEventListener('click', () => {
+  if (!form.reportValidity()) return;
+  const whatsappUrl = createWhatsAppUrl();
+  const whatsappWindow = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+  if (whatsappWindow) {
+    status.textContent = 'WhatsApp opened with your message ready for review.';
+  } else {
+    status.innerHTML = `Popup blocked. <a href="${whatsappUrl}" target="_blank" rel="noopener noreferrer">Open WhatsApp</a> to review and send.`;
+  }
 });

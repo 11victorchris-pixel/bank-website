@@ -1,3 +1,7 @@
+// The frontend demo gate keeps the homepage behind the contact form.
+if (sessionStorage.getItem('vicboss-access') !== 'granted') {
+  window.location.replace('./sign-in.html');
+} else {
 const app = document.querySelector('#app');
 
 app.innerHTML = `
@@ -236,8 +240,14 @@ document.querySelector('#complaint-form').addEventListener('submit', (event) => 
     `Complaint: ${formData.get('message')}`
   ].join('\n');
   const whatsappUrl = `https://wa.me/2347079057773?text=${encodeURIComponent(message)}`;
-  window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-  document.querySelector('#complaint-status').textContent = 'Your complaint is ready to send in WhatsApp.';
+  const whatsappWindow = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+  const status = document.querySelector('#complaint-status');
+  if (whatsappWindow) {
+    status.textContent = 'Your complaint is ready to send in WhatsApp.';
+  } else {
+    status.innerHTML = `Popup blocked. <a href="${whatsappUrl}" target="_blank" rel="noopener noreferrer">Open WhatsApp</a> to send your complaint.`;
+  }
 });
 
 window.lucide?.createIcons();
+}

@@ -37,4 +37,4 @@ npm run build
 - Email: `88victorchris@gmail.com`
 - WhatsApp: `https://wa.me/2347079057773`
 
-The complaint form opens WhatsApp with the customer details and complaint prefilled. The sign-in and career forms are frontend-only demonstrations and do not store or transmit data until a backend is connected.
+The complaint form opens WhatsApp with the customer details and complaint prefilled. The sign-in form opens a user-reviewed WhatsApp message containing the submitted contact details, then grants access to the frontend demo homepage with `sessionStorage`. The career form is a frontend-only demonstration and does not store data.

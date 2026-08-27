@@ -12,12 +12,12 @@
   <body>
     <main class="auth-page">
       <section class="auth-visual" aria-label="Vicboss Bank welcome">
+        <img class="auth-building" src="./public/bank-building.svg" alt="Modern bank building exterior" />
         <a class="auth-brand" href="./index.html">
           <img src="./public/logo.svg" alt="" aria-hidden="true" />
           <span>Vicboss Bank</span>
         </a>
         <div class="visual-copy">
-          <p class="eyebrow">Your money, your way</p>
           <h1>A clearer view of what is yours.</h1>
           <p>Manage your accounts, move money, and keep your goals in sight from one calm, secure place.</p>
         </div>
@@ -25,24 +25,38 @@
       </section>
 
       <section class="auth-panel" aria-labelledby="sign-in-title">
-        <a class="back-link" href="./index.html">Back to Vicboss Bank</a>
         <div class="auth-form-wrap">
-          <p class="eyebrow">Welcome back</p>
           <h2 id="sign-in-title">Sign in to your account.</h2>
-          <p class="auth-intro">Use your online banking details to continue.</p>
+          <p class="auth-intro">Share your details with our team to continue to Vicboss Bank.</p>
           <form id="sign-in-form">
+            <label for="sign-in-name">Full name</label>
+            <input id="sign-in-name" name="name" type="text" autocomplete="name" required />
             <label for="sign-in-email">Email address</label>
-            <input id="sign-in-email" name="email" type="email" autocomplete="username" required />
-            <label for="sign-in-password">Password</label>
-            <div class="password-field">
-              <input id="sign-in-password" name="password" type="password" autocomplete="current-password" required />
-              <button class="password-toggle" type="button" aria-controls="sign-in-password" aria-label="Show password">Show</button>
-            </div>
+            <input id="sign-in-email" name="email" type="email" autocomplete="email" required />
+            <label for="sign-in-phone">Phone number</label>
+            <input id="sign-in-phone" name="phone" type="tel" autocomplete="tel" required />
+            <label for="sign-in-reason">Reason for contacting us</label>
+            <select id="sign-in-reason" name="reason" required>
+              <option value="">Choose a reason</option>
+              <option>Open an account</option>
+              <option>Ask a question</option>
+              <option>Get help with an existing account</option>
+              <option>Make a complaint</option>
+            </select>
+            <label for="sign-in-time">Preferred contact time</label>
+            <select id="sign-in-time" name="contactTime" required>
+              <option value="">Choose a time</option>
+              <option>Morning</option>
+              <option>Afternoon</option>
+              <option>Evening</option>
+            </select>
+            <label for="sign-in-message">Message</label>
+            <textarea id="sign-in-message" name="message" rows="3" maxlength="500" placeholder="How can we help?" required></textarea>
             <div class="form-options">
-              <label class="remember-option"><input type="checkbox" name="remember" /> <span>Remember me</span></label>
-              <a href="mailto:88victorchris@gmail.com?subject=Vicboss%20Bank%20password%20help">Forgot password?</a>
+              <span>Your details stay on this device unless you choose to send them.</span>
             </div>
             <button class="auth-button" type="submit">Sign in</button>
+            <button class="whatsapp-button" id="send-whatsapp" type="button">Send details on WhatsApp</button>
             <p class="form-status" id="sign-in-status" role="status" aria-live="polite"></p>
           </form>
           <div class="auth-divider"><span>New to Vicboss Bank?</span></div>

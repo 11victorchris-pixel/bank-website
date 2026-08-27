@@ -1,14 +1,9 @@
-:root {
-  font-family: 'DM Sans', sans-serif;
-  color: #172126;
-  background-color: #f5f3ed;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-}
-
 body {
   min-height: 100vh;
   margin: 0;
+  overflow-x: hidden;
+  color: #172126;
+  background-color: #f5f3ed;
 }
 
 :root {
@@ -19,6 +14,11 @@ body {
   --white: #fffdf8;
   --sun: #e0b52f;
   --sun-dark: #a67b00;
+  --accent-red: #c94b4b;
+  --accent-red-soft: #f3d9d5;
+  font-family: 'DM Sans', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
   --line: #d9d9ce;
   --muted: #65716e;
   --shadow: 0 24px 60px rgba(18, 60, 53, 0.12);
@@ -30,10 +30,6 @@ body {
 
 html {
   scroll-behavior: smooth;
-}
-
-body {
-  overflow-x: hidden;
 }
 
 a {
@@ -73,7 +69,7 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid var(--sun);
+  outline: 3px solid var(--accent-red);
   outline-offset: 4px;
 }
 
@@ -244,7 +240,7 @@ button {
 .eyebrow::before {
   width: 28px;
   height: 2px;
-  background: var(--sun);
+  background: var(--accent-red);
   content: '';
 }
 
@@ -390,8 +386,8 @@ h1 {
   height: 38px;
   flex: 0 0 38px;
   place-items: center;
-  color: var(--forest);
-  background: var(--forest-light);
+  color: var(--accent-red);
+  background: var(--accent-red-soft);
   border-radius: 50%;
 }
 
@@ -465,8 +461,8 @@ h2 {
   height: 43px;
   margin-bottom: 57px;
   place-items: center;
-  color: var(--sun-dark);
-  background: #e4f0e3;
+  color: var(--accent-red);
+  background: var(--accent-red-soft);
   border-radius: 4px;
 }
 
@@ -559,7 +555,7 @@ h2 {
   top: 6px;
   left: 8px;
   color: var(--white);
-  background: #e0b52f;
+  background: var(--accent-red);
 }
 
 .bank-card-debit {
@@ -886,7 +882,7 @@ h2 {
 
 .principle-number {
   padding-top: 2px;
-  color: var(--sun-dark);
+  color: var(--accent-red);
   font-family: 'Space Grotesk', sans-serif;
   font-size: 0.76rem;
   font-weight: 700;
@@ -894,7 +890,7 @@ h2 {
 
 .trust-principle > svg {
   width: 22px;
-  color: var(--sun-dark);
+  color: var(--accent-red);
 }
 
 .trust-principle h3 {
@@ -938,7 +934,7 @@ h2 {
 .quote {
   margin: 28px 0 0;
   padding: 19px 0 0 21px;
-  border-left: 3px solid var(--sun);
+  border-left: 3px solid var(--accent-red);
   color: var(--forest);
   font-family: 'Space Grotesk', sans-serif;
   font-size: 1.06rem;

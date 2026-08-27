@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">Modern bank building</title>
+  <desc id="desc">A modern bank building with columns and lit windows.</desc>
+  <rect width="1200" height="900" fill="#123c35"/>
+  <rect y="610" width="1200" height="290" fill="#0b2926"/>
+  <rect x="120" y="190" width="960" height="465" rx="8" fill="#d8e5d8"/>
+  <path d="M70 205 600 55l530 150z" fill="#e0b52f"/>
+  <path d="M115 205h970" stroke="#fffdf8" stroke-width="18"/>
+  <rect x="180" y="255" width="115" height="330" fill="#246055"/>
+  <rect x="335" y="255" width="115" height="330" fill="#246055"/>
+  <rect x="490" y="255" width="115" height="330" fill="#246055"/>
+  <rect x="645" y="255" width="115" height="330" fill="#246055"/>
+  <rect x="800" y="255" width="115" height="330" fill="#246055"/>
+  <rect x="955" y="255" width="85" height="330" fill="#246055"/>
+  <rect x="505" y="455" width="190" height="200" rx="6" fill="#e0b52f"/>
+  <rect x="548" y="510" width="105" height="145" fill="#123c35"/>
+  <circle cx="635" cy="582" r="8" fill="#e0b52f"/>
+  <path d="M0 655h1200" stroke="#f5f3ed" stroke-width="10" opacity=".8"/>
+  <path d="M85 725h1030M145 805h910" stroke="#246055" stroke-width="12" opacity=".7"/>
+</svg>
