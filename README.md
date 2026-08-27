@@ -1,13 +1,10 @@
 # Vicboss Bank
 
-Responsive frontend banking experience for Vicboss Bank.
+Responsive frontend banking experience for Vicboss Bank. This project is a frontend demo and does not provide real banking authentication, account access, or data storage.
 
 ## Run Locally
 
-The pages can be opened directly in a browser:
-
-- `index.html` is the main banking experience.
-- `sign-in.html` is the separate sign-in experience.
+Open `sign-in.html` first for the intended demo flow. The form leads to the homepage after the user submits it. The homepage also redirects visitors who do not have the demo access flag.
 
 For the Vite workflow, install Node.js and npm, then run:
 
@@ -24,12 +21,20 @@ npm run build
 
 ## Project Structure
 
-- `src/js/main.js` contains the homepage markup and interactions.
-- `src/js/sign-in.js` contains sign-in page interactions.
-- `src/css/styles.css` contains homepage styling.
-- `src/css/sign-in.css` contains sign-in styling.
-- `public/logo.svg` and `public/favicon.svg` contain brand assets.
-- `public/site.webmanifest` and `public/robots.txt` contain launch metadata.
+```text
+food/
+|-- index.html              Homepage shell
+|-- sign-in.html            Demo access and contact form
+|-- public/                 Local logo, favicon, manifest, and image assets
+|-- src/css/styles.css      Homepage styles
+|-- src/css/sign-in.css     Sign-in styles
+|-- src/js/main.js          Homepage markup and interactions
+|-- src/js/sign-in.js       Sign-in form and WhatsApp action
+|-- package.json             Vite scripts and dependencies
+|-- vite.config.js           Vite configuration
+|-- task.md                  Completed project checklist
+`-- food.md                  Original project brief
+```
 
 ## Contact Routing
 
@@ -37,4 +42,11 @@ npm run build
 - Email: `88victorchris@gmail.com`
 - WhatsApp: `https://wa.me/2347079057773`
 
-The complaint form opens WhatsApp with the customer details and complaint prefilled. The sign-in form opens a user-reviewed WhatsApp message containing the submitted contact details, then grants access to the frontend demo homepage with `sessionStorage`. The career form is a frontend-only demonstration and does not store data.
+The complaint form opens WhatsApp with the customer details and complaint prefilled. The optional sign-in contact action opens a user-reviewed WhatsApp message containing the submitted contact details. The sign-in button itself goes directly to the homepage. The career form is a frontend-only demonstration and does not store data.
+
+## Important Limitations
+
+- `sessionStorage` is only a demo gate and is not secure authentication.
+- WhatsApp opens visibly and the user must review and send the message.
+- Sensitive banking information must not be collected through this frontend or sent through WhatsApp.
+- The homepage uses external Unsplash images and the Lucide CDN when internet access is available.

@@ -2,6 +2,7 @@ const form = document.querySelector('#sign-in-form');
 const status = document.querySelector('#sign-in-status');
 const whatsappButton = document.querySelector('#send-whatsapp');
 
+// Build the message only when the user chooses the WhatsApp action.
 const createWhatsAppUrl = () => {
   const formData = new FormData(form);
   const message = [
@@ -18,6 +19,7 @@ const createWhatsAppUrl = () => {
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
+  // This is a frontend demo access flag, not secure authentication.
   sessionStorage.setItem('vicboss-access', 'granted');
   window.location.href = './index.html';
 });

@@ -2,6 +2,7 @@
 if (sessionStorage.getItem('vicboss-access') !== 'granted') {
   window.location.replace('./sign-in.html');
 } else {
+// Render the homepage only after the demo access check succeeds.
 const app = document.querySelector('#app');
 
 app.innerHTML = `
@@ -169,6 +170,7 @@ const menuToggle = document.querySelector('.menu-toggle');
 const primaryNavigation = document.querySelector('.primary-nav');
 const menuLinks = document.querySelectorAll('.primary-nav a');
 
+// Keep the mobile navigation state and focus behavior in one place.
 const setMenuState = (isOpen, shouldRestoreFocus = false) => {
   primaryNavigation.classList.toggle('is-open', isOpen);
   menuToggle.setAttribute('aria-expanded', String(isOpen));
@@ -195,6 +197,7 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
+// Add pointer tilt and keyboard activation to each card preview.
 document.querySelectorAll('.bank-card').forEach((card) => {
   const resetCard = () => {
     card.style.transform = '';
@@ -223,6 +226,7 @@ document.querySelectorAll('.bank-card').forEach((card) => {
   });
 });
 
+// These forms provide frontend-only confirmation feedback.
 document.querySelector('#career-form').addEventListener('submit', (event) => {
   event.preventDefault();
   const status = document.querySelector('#career-status');
@@ -230,6 +234,7 @@ document.querySelector('#career-form').addEventListener('submit', (event) => {
   event.currentTarget.reset();
 });
 
+// Build a user-reviewed WhatsApp complaint message from the form fields.
 document.querySelector('#complaint-form').addEventListener('submit', (event) => {
   event.preventDefault();
   const formData = new FormData(event.currentTarget);
