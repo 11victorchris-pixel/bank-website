@@ -2,16 +2,12 @@
   "name": "vicboss-bank",
   "version": "1.0.0",
   "private": true,
-  "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+  "description": "Vicboss Bank — static frontend + Express API (Vercel: static files + serverless /api).",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
   },
-  "devDependencies": {
-    "autoprefixer": "^10.4.20",
-    "postcss": "^8.4.49",
-    "tailwindcss": "^3.4.17",
-    "vite": "^6.0.5"
+  "engines": {
+    "node": ">=18"
   }
 }
