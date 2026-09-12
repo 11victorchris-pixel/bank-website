@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Vicboss Bank dashboard — account overview, balances and recent activity." />
+  <meta name="theme-color" content="#123c35" />
+  <link rel="icon" type="image/svg+xml" href="./public/favicon.svg" />
+  <link rel="stylesheet" href="./src/css/banking.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.468.0"></script>
+  <title>Dashboard | Vicboss Bank</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <a class="brand" href="./index.html" aria-label="Vicboss Bank home">
+      <img src="./public/logo.svg" alt="" aria-hidden="true" />
+      <span>Vicboss Bank</span>
+    </a>
+    <nav class="primary-nav" aria-label="Banking navigation">
+      <a href="./index.html"><i data-lucide="house" aria-hidden="true"></i>Home</a>
+      <a href="./dashboard.html" class="active" aria-current="page"><i data-lucide="layout-dashboard" aria-hidden="true"></i>Dashboard</a>
+      <a href="./transfer.html"><i data-lucide="arrow-left-right" aria-hidden="true"></i>Transfer</a>
+      <a href="./withdraw.html"><i data-lucide="banknote" aria-hidden="true"></i>Withdraw</a>
+      <a href="./refer.html"><i data-lucide="gift" aria-hidden="true"></i>Refer &amp; Earn</a>
+      <a href="./cards.html"><i data-lucide="wallet-cards" aria-hidden="true"></i>Cards</a>
+      <a href="./index.html#complaints"><i data-lucide="life-buoy" aria-hidden="true"></i>Help</a>
+    </nav>
+    <div class="header-actions">
+      <span class="user-chip"><i data-lucide="circle-user-round" aria-hidden="true"></i><span data-user-email>demo@vicboss.bank</span></span>
+      <a class="btn-signout" href="./sign-in.html" data-logout><i data-lucide="log-out" aria-hidden="true"></i><span>Sign out</span></a>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="Open menu">
+        <i data-lucide="menu" aria-hidden="true"></i>
+      </button>
+    </div>
+  </header>
+  <nav class="mobile-nav" data-mobile-nav aria-label="Mobile banking navigation">
+    <a href="./index.html"><i data-lucide="house" aria-hidden="true"></i>Home</a>
+    <a href="./dashboard.html" class="active"><i data-lucide="layout-dashboard" aria-hidden="true"></i>Dashboard</a>
+    <a href="./transfer.html"><i data-lucide="arrow-left-right" aria-hidden="true"></i>Transfer</a>
+    <a href="./withdraw.html"><i data-lucide="banknote" aria-hidden="true"></i>Withdraw</a>
+    <a href="./refer.html"><i data-lucide="gift" aria-hidden="true"></i>Refer &amp; Earn</a>
+    <a href="./cards.html"><i data-lucide="wallet-cards" aria-hidden="true"></i>Cards</a>
+    <a href="./index.html#complaints"><i data-lucide="life-buoy" aria-hidden="true"></i>Help</a>
+    <a href="./sign-in.html" data-logout><i data-lucide="log-out" aria-hidden="true"></i>Sign out</a>
+  </nav>
+
+  <main class="page-wrap" id="main">
+    <div class="page-head">
+      <p class="eyebrow">Account overview</p>
+      <h1>Welcome back, <span data-user-name>there</span>.</h1>
+      <p>Here is a clear view of your demo balance, quick actions and recent activity. Demo data is stored only on this device.</p>
+    </div>
+
+    <div class="grid-main-side">
+      <div style="display:grid;gap:18px">
+        <section class="balance-card" data-tilt aria-label="Account balance">
+          <div class="bc-top">
+            <div>
+              <div class="bc-label">Total balance</div>
+              <div class="bc-amount" data-balance>$4,280.64</div>
+              <div class="bc-sub">Savings account ending 4021 &middot; <span data-balance-naira>NGN 0.00</span> indicative</div>
+            </div>
+            <button class="eye-btn" type="button" data-toggle-balance aria-label="Hide or show balance">
+              <i data-lucide="eye" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="bc-row">
+            <span class="pill"><i data-lucide="trending-up" aria-hidden="true"></i>+2.4% this month (demo)</span>
+            <span class="pill"><i data-lucide="shield-check" aria-hidden="true"></i>Protected demo session</span>
+          </div>
+        </section>
+
+        <section aria-label="Quick actions">
+          <div class="quick-actions">
+            <a class="quick-action" href="./transfer.html"><i data-lucide="arrow-left-right" aria-hidden="true"></i><span>Transfer<small>Send to any bank</small></span></a>
+            <a class="quick-action" href="./withdraw.html"><i data-lucide="banknote" aria-hidden="true"></i><span>Withdraw<small>ATM, bank or USSD</small></span></a>
+            <a class="quick-action" href="./refer.html"><i data-lucide="gift" aria-hidden="true"></i><span>Refer<small>Earn demo rewards</small></span></a>
+            <a class="quick-action" href="https://wa.me/2347079057773?text=Hello%20Vicboss%20Bank%2C%20I%20need%20support%20with%20my%20demo%20account." target="_blank" rel="noopener noreferrer"><i data-lucide="message-circle" aria-hidden="true"></i><span>Support<small>Chat on WhatsApp</small></span></a>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="recent-title">
+          <h2 id="recent-title">Recent transactions</h2>
+          <p class="muted">Latest activity on this device. Transfers and withdrawals you make are recorded here.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Type</th><th scope="col">Details</th><th scope="col" style="text-align:right">Amount</th></tr></thead>
+              <tbody data-recent-tx>
+                <tr><td colspan="3" style="text-align:center;color:#65716e">Loading demo activity…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <div style="display:grid;gap:18px">
+        <section class="card" aria-labelledby="goal-title">
+          <span class="card-icon"><i data-lucide="target" aria-hidden="true"></i></span>
+          <h2 id="goal-title">Savings goal</h2>
+          <p class="muted"><strong style="color:#123c35">Emergency fund:</strong> $2,860 of $4,000</p>
+          <div class="progress" role="progressbar" aria-valuenow="71" aria-valuemin="0" aria-valuemax="100" aria-label="Emergency fund progress"><span style="width:71%"></span></div>
+          <div class="goal-row"><span>71% complete</span><span>$1,140 to go</span></div>
+        </section>
+
+        <section class="card" aria-labelledby="help-title">
+          <span class="card-icon"><i data-lucide="life-buoy" aria-hidden="true"></i></span>
+          <h2 id="help-title">Need a hand?</h2>
+          <p class="muted">Talk to a real member of the care team. Never share passwords or PINs.</p>
+          <div class="share-row">
+            <a class="btn btn-dark" href="https://wa.me/2347079057773" target="_blank" rel="noopener noreferrer"><i data-lucide="message-circle" aria-hidden="true"></i>WhatsApp</a>
+            <a class="btn btn-outline" href="tel:+2347079057773"><i data-lucide="phone" aria-hidden="true"></i>Call us</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="./index.html"><img src="./public/logo.svg" alt="" aria-hidden="true" /><span>Vicboss Bank</span></a>
+        <p class="footer-copy">A modern bank frontend concept with a human point of view.</p>
+        <div class="footer-contact">
+          <a href="https://wa.me/2347079057773" target="_blank" rel="noopener noreferrer"><i data-lucide="message-circle" aria-hidden="true"></i>WhatsApp: +234 707 905 7773</a>
+          <a href="tel:+2347079057773"><i data-lucide="phone" aria-hidden="true"></i>+234 707 905 7773</a>
+          <a href="mailto:88victorchris@gmail.com"><i data-lucide="mail" aria-hidden="true"></i>88victorchris@gmail.com</a>
+        </div>
+      </div>
+      <div class="footer-column"><h3>Explore</h3><div class="footer-links"><a href="./dashboard.html">Dashboard</a><a href="./transfer.html">Transfer</a><a href="./withdraw.html">Withdraw</a><a href="./cards.html">Cards</a></div></div>
+      <div class="footer-column"><h3>Company</h3><div class="footer-links"><a href="./index.html#story">Our approach</a><a href="./refer.html">Refer &amp; Earn</a><a href="./index.html#support">Contact</a></div></div>
+      <div class="footer-column"><h3>Connect</h3><div class="footer-links"><a href="./index.html#complaints">Help centre</a><a href="https://wa.me/2347079057773" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="mailto:88victorchris@gmail.com">Email</a></div></div>
+    </div>
+    <div class="footer-legal">© 2026 Vicboss Bank. Frontend concept. Not a banking service.</div>
+  </footer>
+  <script src="./src/js/backend-client.js"></script><script src="./src/js/banking.js"></script>
+</body>
+</html>

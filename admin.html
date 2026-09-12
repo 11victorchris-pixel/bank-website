@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' https://unpkg.com; connect-src 'self'; upgrade-insecure-requests" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="description" content="Vicboss Bank staff dashboard — review demo sign-ups stored in this browser." />
+    <meta name="theme-color" content="#123c35" />
+    <link rel="icon" type="image/svg+xml" href="./public/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="./src/css/admin.css" />
+    <script src="https://unpkg.com/lucide@0.468.0"></script>
+    <title>Admin dashboard | Vicboss Bank</title>
+  </head>
+  <body>
+    <div class="admin-shell">
+      <header class="admin-topbar">
+        <a class="admin-brand" href="./index.html">
+          <img src="./public/logo.svg" alt="" aria-hidden="true" />
+          <span>Vicboss Bank <em>Staff</em></span>
+        </a>
+        <nav class="admin-nav" aria-label="Admin navigation">
+          <a href="./index.html"><i data-lucide="globe" aria-hidden="true"></i><span>Back to site</span></a>
+          <a href="./sign-in.html"><i data-lucide="user-plus" aria-hidden="true"></i><span>Sign-in gate</span></a>
+          <button type="button" id="admin-logout"><i data-lucide="log-out" aria-hidden="true"></i><span>Logout</span></button>
+        </nav>
+      </header>
+
+      <main class="admin-main">
+        <!-- Unlock gate: shown when localStorage vicboss-admin !== 'true'. -->
+        <section class="admin-lock" id="admin-lock" aria-labelledby="admin-lock-title">
+          <div class="lock-card">
+            <span class="lock-icon"><i data-lucide="shield-half" aria-hidden="true"></i></span>
+            <h1 id="admin-lock-title">Staff access only</h1>
+            <p>Enter your staff passcode to view sign-ups stored in this browser.</p>
+            <form id="admin-unlock-form">
+              <label for="admin-passcode">Staff passcode</label>
+              <div class="lock-field">
+                <i data-lucide="key-round" aria-hidden="true"></i>
+                <input id="admin-passcode" name="passcode" type="password" autocomplete="off" placeholder="Enter staff passcode" required />
+              </div>
+              <button type="submit" class="btn btn-primary"><i data-lucide="lock-open" aria-hidden="true"></i><span>Unlock dashboard</span></button>
+              <p class="form-status" id="admin-lock-status" role="status" aria-live="polite"></p>
+            </form>
+            <p class="lock-note"><i data-lucide="info" aria-hidden="true"></i><span>Demo only — the flag <code>vicboss-admin=true</code> is kept in localStorage and is not real security.</span></p>
+          </div>
+        </section>
+
+        <!-- Dashboard: hidden until unlocked -->
+        <section class="admin-dashboard" id="admin-dashboard" hidden aria-labelledby="admin-title">
+          <div class="admin-heading">
+            <div>
+              <p class="eyebrow">Staff dashboard</p>
+              <h1 id="admin-title">Customer sign-ups</h1>
+              <p class="admin-sub">Records from localStorage key <code>vicboss-users</code>. Search by name or email, sort by date, export or clear.</p>
+            </div>
+            <div class="admin-heading-actions">
+              <button type="button" class="btn btn-outline" id="export-csv"><i data-lucide="download" aria-hidden="true"></i><span>Export CSV</span></button>
+              <button type="button" class="btn btn-danger-ghost" id="clear-all"><i data-lucide="trash-2" aria-hidden="true"></i><span>Clear all</span></button>
+            </div>
+          </div>
+
+          <div class="stat-grid" aria-label="Sign-up statistics">
+            <article class="stat-card">
+              <span class="stat-icon"><i data-lucide="users" aria-hidden="true"></i></span>
+              <div><span class="stat-label">Total sign-ups</span><strong id="stat-total">0</strong></div>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon"><i data-lucide="calendar-plus" aria-hidden="true"></i></span>
+              <div><span class="stat-label">Last 7 days</span><strong id="stat-week">0</strong></div>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon"><i data-lucide="mail-check" aria-hidden="true"></i></span>
+              <div><span class="stat-label">Unique emails</span><strong id="stat-emails">0</strong></div>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon"><i data-lucide="clock" aria-hidden="true"></i></span>
+              <div><span class="stat-label">Latest sign-up</span><strong id="stat-latest">—</strong></div>
+            </article>
+          </div>
+
+          <div class="toolbar">
+            <label class="search-box">
+              <i data-lucide="search" aria-hidden="true"></i>
+              <span class="visually-hidden">Search by name or email</span>
+              <input id="admin-search" type="search" placeholder="Search by name or email…" autocomplete="off" />
+            </label>
+            <div class="toolbar-controls">
+              <label class="sort-box">
+                <i data-lucide="arrow-down-wide-narrow" aria-hidden="true"></i>
+                <span class="visually-hidden">Sort by date</span>
+                <select id="admin-sort">
+                  <option value="newest">Newest first</option>
+                  <option value="oldest">Oldest first</option>
+                  <option value="name">Name A–Z</option>
+                </select>
+              </label>
+              <button type="button" class="btn btn-outline" id="refresh-data"><i data-lucide="refresh-cw" aria-hidden="true"></i><span>Refresh</span></button>
+            </div>
+          </div>
+
+          <p class="form-status" id="admin-status" role="status" aria-live="polite"></p>
+
+          <div class="table-wrap">
+            <table class="admin-table" aria-label="Registered users">
+              <thead>
+                <tr>
+                  <th scope="col">Name</th>
+                  <th scope="col">Email</th>
+                  <th scope="col">Phone</th>
+                  <th scope="col">Reason</th>
+                  <th scope="col">Contact time</th>
+                  <th scope="col">Joined</th>
+                  <th scope="col"><span class="visually-hidden">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody id="admin-tbody">
+                <tr class="empty-row"><td colspan="7">No sign-ups yet. New accounts from the sign-in gate will appear here.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Mobile cards render here (same data, card layout under 760px) -->
+          <div class="cards-wrap" id="admin-cards"></div>
+
+          <div class="admin-footer">
+            <div class="contact-links">
+              <a href="tel:+2347079057773"><i data-lucide="phone" aria-hidden="true"></i><span>+234 707 905 7773</span></a>
+              <a href="mailto:88victorchris@gmail.com"><i data-lucide="mail" aria-hidden="true"></i><span>88victorchris@gmail.com</span></a>
+              <a href="https://wa.me/2347079057773" target="_blank" rel="noopener noreferrer"><i data-lucide="message-circle" aria-hidden="true"></i><span>WhatsApp</span></a>
+            </div>
+            <button type="button" class="btn btn-outline" id="lock-dashboard"><i data-lucide="lock" aria-hidden="true"></i><span>Lock dashboard</span></button>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="./src/js/auth-guard.js"></script>
+    <script src="./src/js/backend-client.js"></script><script src="./src/js/admin.js"></script>
+    <script>window.lucide && window.lucide.createIcons();</script>
+  </body>
+</html>

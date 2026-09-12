@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Refer friends to Vicboss Bank and track demo rewards." />
+  <meta name="theme-color" content="#123c35" />
+  <link rel="icon" type="image/svg+xml" href="./public/favicon.svg" />
+  <link rel="stylesheet" href="./src/css/banking.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.468.0"></script>
+  <title>Refer &amp; Earn | Vicboss Bank</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <a class="brand" href="./index.html" aria-label="Vicboss Bank home">
+      <img src="./public/logo.svg" alt="" aria-hidden="true" />
+      <span>Vicboss Bank</span>
+    </a>
+    <nav class="primary-nav" aria-label="Banking navigation">
+      <a href="./index.html"><i data-lucide="house" aria-hidden="true"></i>Home</a>
+      <a href="./dashboard.html"><i data-lucide="layout-dashboard" aria-hidden="true"></i>Dashboard</a>
+      <a href="./transfer.html"><i data-lucide="arrow-left-right" aria-hidden="true"></i>Transfer</a>
+      <a href="./withdraw.html"><i data-lucide="banknote" aria-hidden="true"></i>Withdraw</a>
+      <a href="./refer.html" class="active" aria-current="page"><i data-lucide="gift" aria-hidden="true"></i>Refer &amp; Earn</a>
+      <a href="./cards.html"><i data-lucide="wallet-cards" aria-hidden="true"></i>Cards</a>
+      <a href="./index.html#complaints"><i data-lucide="life-buoy" aria-hidden="true"></i>Help</a>
+    </nav>
+    <div class="header-actions">
+      <span class="user-chip"><i data-lucide="gift" aria-hidden="true"></i><span data-user-email>demo@vicboss.bank</span></span>
+      <a class="btn-signout" href="./sign-in.html" data-logout><i data-lucide="log-out" aria-hidden="true"></i><span>Sign out</span></a>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="Open menu"><i data-lucide="menu" aria-hidden="true"></i></button>
+    </div>
+  </header>
+  <nav class="mobile-nav" data-mobile-nav aria-label="Mobile banking navigation">
+    <a href="./index.html"><i data-lucide="house" aria-hidden="true"></i>Home</a>
+    <a href="./dashboard.html"><i data-lucide="layout-dashboard" aria-hidden="true"></i>Dashboard</a>
+    <a href="./transfer.html"><i data-lucide="arrow-left-right" aria-hidden="true"></i>Transfer</a>
+    <a href="./withdraw.html"><i data-lucide="banknote" aria-hidden="true"></i>Withdraw</a>
+    <a href="./refer.html" class="active"><i data-lucide="gift" aria-hidden="true"></i>Refer &amp; Earn</a>
+    <a href="./cards.html"><i data-lucide="wallet-cards" aria-hidden="true"></i>Cards</a>
+    <a href="./index.html#complaints"><i data-lucide="life-buoy" aria-hidden="true"></i>Help</a>
+    <a href="./sign-in.html" data-logout><i data-lucide="log-out" aria-hidden="true"></i>Sign out</a>
+  </nav>
+
+  <main class="page-wrap" id="main">
+    <div class="page-head">
+      <p class="eyebrow">Refer &amp; Earn</p>
+      <h1>Invite friends, earn demo rewards.</h1>
+      <p>Share your personal code. Referrals are stored only on this device under <strong>vicboss-referrals</strong>.</p>
+    </div>
+
+    <div class="grid-main-side">
+      <div style="display:grid;gap:18px">
+        <section class="card" aria-labelledby="code-title">
+          <span class="card-icon"><i data-lucide="ticket" aria-hidden="true"></i></span>
+          <h2 id="code-title">Your referral code</h2>
+          <p class="muted">Derived from your sign-in email (<span data-user-email>demo@vicboss.bank</span>), so it stays the same on this device.</p>
+          <div class="ref-code">
+            <strong id="ref-code">VIC-XXXX</strong>
+            <button class="btn btn-dark" type="button" id="copy-code"><i data-lucide="copy" aria-hidden="true"></i>Copy</button>
+          </div>
+          <p class="form-status" id="copy-status" role="status" aria-live="polite"></p>
+          <div class="share-row">
+            <a class="btn btn-dark" id="share-whatsapp" href="https://wa.me/2347079057773" target="_blank" rel="noopener noreferrer"><i data-lucide="message-circle" aria-hidden="true"></i>Share via WhatsApp</a>
+            <a class="btn btn-outline" id="share-email" href="mailto:88victorchris@gmail.com?subject=Vicboss%20Bank%20referral"><i data-lucide="mail" aria-hidden="true"></i>Share via email</a>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="tiers-title">
+          <h2 id="tiers-title">Rewards tiers</h2>
+          <p class="muted">Illustrative demo tiers. No monetary value.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Tier</th><th scope="col">Referrals</th><th scope="col" style="text-align:right">Demo reward</th></tr></thead>
+              <tbody>
+                <tr><td><span class="tx-badge tx-credit"><i data-lucide="sprout" aria-hidden="true"></i>Starter</span></td><td>1 – 2 friends</td><td style="text-align:right"><strong>$5 bonus</strong></td></tr>
+                <tr><td><span class="tx-badge tx-credit"><i data-lucide="star" aria-hidden="true"></i>Rising</span></td><td>3 – 5 friends</td><td style="text-align:right"><strong>$15 bonus</strong></td></tr>
+                <tr><td><span class="tx-badge tx-credit"><i data-lucide="crown" aria-hidden="true"></i>Champion</span></td><td>6+ friends</td><td style="text-align:right"><strong>$40 bonus</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <section class="card" aria-labelledby="friends-title">
+        <span class="card-icon"><i data-lucide="users" aria-hidden="true"></i></span>
+        <h2 id="friends-title">Referred friends</h2>
+        <p class="muted">Add a friend you invited to track demo progress.</p>
+        <form id="referral-form" class="form-grid" novalidate>
+          <label>Friend's name
+            <input id="r-name" type="text" minlength="2" required placeholder="e.g. Chidi Nwosu" />
+          </label>
+          <label>Friend's email (optional)
+            <input id="r-email" type="email" placeholder="friend@example.com" />
+          </label>
+          <button class="btn btn-primary btn-block" type="submit"><i data-lucide="user-plus" aria-hidden="true"></i>Add referral</button>
+          <p class="form-status" id="referral-status" role="status" aria-live="polite"></p>
+        </form>
+        <div class="table-wrap" style="margin-top:14px">
+          <table style="min-width:0">
+            <thead><tr><th scope="col">Friend</th><th scope="col" style="text-align:right">Date</th></tr></thead>
+            <tbody id="referral-list">
+              <tr><td colspan="2" style="text-align:center;color:#65716e">No referrals yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="./index.html"><img src="./public/logo.svg" alt="" aria-hidden="true" /><span>Vicboss Bank</span></a>
+        <p class="footer-copy">A modern bank frontend concept with a human point of view.</p>
+        <div class="footer-contact">
+          <a href="https://wa.me/2347079057773" target="_blank" rel="noopener noreferrer"><i data-lucide="message-circle" aria-hidden="true"></i>WhatsApp: +234 707 905 7773</a>
+          <a href="tel:+2347079057773"><i data-lucide="phone" aria-hidden="true"></i>+234 707 905 7773</a>
+          <a href="mailto:88victorchris@gmail.com"><i data-lucide="mail" aria-hidden="true"></i>88victorchris@gmail.com</a>
+        </div>
+      </div>
+      <div class="footer-column"><h3>Explore</h3><div class="footer-links"><a href="./dashboard.html">Dashboard</a><a href="./transfer.html">Transfer</a><a href="./withdraw.html">Withdraw</a><a href="./cards.html">Cards</a></div></div>
+      <div class="footer-column"><h3>Company</h3><div class="footer-links"><a href="./index.html#story">Our approach</a><a href="./refer.html">Refer &amp; Earn</a><a href="./index.html#support">Contact</a></div></div>
+      <div class="footer-column"><h3>Connect</h3><div class="footer-links"><a href="./index.html#complaints">Help centre</a><a href="https://wa.me/2347079057773" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="mailto:88victorchris@gmail.com">Email</a></div></div>
+    </div>
+    <div class="footer-legal">© 2026 Vicboss Bank. Frontend concept. Not a banking service.</div>
+  </footer>
+  <script src="./src/js/backend-client.js"></script><script src="./src/js/banking.js"></script>
+  <script>
+    (function () {
+      function ready(fn) {
+        if (window.VicbossBank) fn();
+        else document.addEventListener('DOMContentLoaded', function check() {
+          if (window.VicbossBank) fn();
+        });
+      }
+      ready(function () {
+        var code = window.VicbossBank.referralCode();
+        document.getElementById('ref-code').textContent = code;
+        var inviteText = 'Join me on Vicboss Bank with my referral code ' + code + '. Explore the demo: ';
+        document.getElementById('share-whatsapp').href = 'https://wa.me/?text=' + encodeURIComponent(inviteText + window.location.href);
+        document.getElementById('share-email').href = 'mailto:?subject=' + encodeURIComponent('Join Vicboss Bank with my code ' + code) + '&body=' + encodeURIComponent('Hello,\n\nUse my Vicboss Bank referral code ' + code + ' to explore the demo.\n\nThank you!');
+      });
+
+      document.getElementById('copy-code').addEventListener('click', function () {
+        var code = document.getElementById('ref-code').textContent;
+        var done = function () {
+          var s = document.getElementById('copy-status');
+          s.textContent = 'Referral code copied: ' + code;
+          s.classList.add('success');
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(done, function () { fallbackCopy(code, done); });
+        } else { fallbackCopy(code, done); }
+      });
+      function fallbackCopy(text, done) {
+        var ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (e) { /* ignore */ }
+        document.body.removeChild(ta); done();
+      }
+
+      var KEY = 'vicboss-referrals';
+      function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
+      function save(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) { /* ignore */ } }
+      function render() {
+        var list = load();
+        var body = document.getElementById('referral-list');
+        if (!list.length) {
+          body.innerHTML = '<tr><td colspan="2" style="text-align:center;color:#65716e">No referrals yet.</td></tr>';
+          return;
+        }
+        body.innerHTML = list.map(function (r) {
+          return '<tr><td><strong>' + escapeHtml(r.name) + '</strong><br><small style="color:#65716e">' + escapeHtml(r.email || 'No email') + '</small></td><td style="text-align:right"><small>' + escapeHtml(r.date) + '</small></td></tr>';
+        }).join('');
+      }
+      function escapeHtml(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+      document.getElementById('referral-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('r-name').value.trim();
+        var email = document.getElementById('r-email').value.trim();
+        var status = document.getElementById('referral-status');
+        status.className = 'form-status';
+        if (name.length < 2) { status.textContent = 'Enter your friend\u2019s name.'; status.classList.add('error'); return; }
+        if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { status.textContent = 'Enter a valid email or leave it blank.'; status.classList.add('error'); return; }
+        var list = load();
+        list.unshift({ name: name, email: email, date: new Date().toLocaleDateString() });
+        save(list); render();
+        status.textContent = 'Referral added. Thank you for spreading the word.'; status.classList.add('success');
+        e.target.reset();
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>

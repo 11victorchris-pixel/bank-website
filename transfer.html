@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Send a demo transfer with Vicboss Bank. Validate, review and share a receipt." />
+  <meta name="theme-color" content="#123c35" />
+  <link rel="icon" type="image/svg+xml" href="./public/favicon.svg" />
+  <link rel="stylesheet" href="./src/css/banking.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.468.0"></script>
+  <title>Transfer | Vicboss Bank</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <a class="brand" href="./index.html" aria-label="Vicboss Bank home">
+      <img src="./public/logo.svg" alt="" aria-hidden="true" />
+      <span>Vicboss Bank</span>
+    </a>
+    <nav class="primary-nav" aria-label="Banking navigation">
+      <a href="./index.html"><i data-lucide="house" aria-hidden="true"></i>Home</a>
+      <a href="./dashboard.html"><i data-lucide="layout-dashboard" aria-hidden="true"></i>Dashboard</a>
+      <a href="./transfer.html" class="active" aria-current="page"><i data-lucide="arrow-left-right" aria-hidden="true"></i>Transfer</a>
+      <a href="./withdraw.html"><i data-lucide="banknote" aria-hidden="true"></i>Withdraw</a>
+      <a href="./refer.html"><i data-lucide="gift" aria-hidden="true"></i>Refer &amp; Earn</a>
+      <a href="./cards.html"><i data-lucide="wallet-cards" aria-hidden="true"></i>Cards</a>
+      <a href="./index.html#complaints"><i data-lucide="life-buoy" aria-hidden="true"></i>Help</a>
+    </nav>
+    <div class="header-actions">
+      <span class="user-chip"><i data-lucide="wallet" aria-hidden="true"></i><span data-balance>$4,280.64</span></span>
+      <a class="btn-signout" href="./sign-in.html" data-logout><i data-lucide="log-out" aria-hidden="true"></i><span>Sign out</span></a>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="Open menu"><i data-lucide="menu" aria-hidden="true"></i></button>
+    </div>
+  </header>
+  <nav class="mobile-nav" data-mobile-nav aria-label="Mobile banking navigation">
+    <a href="./index.html"><i data-lucide="house" aria-hidden="true"></i>Home</a>
+    <a href="./dashboard.html"><i data-lucide="layout-dashboard" aria-hidden="true"></i>Dashboard</a>
+    <a href="./transfer.html" class="active"><i data-lucide="arrow-left-right" aria-hidden="true"></i>Transfer</a>
+    <a href="./withdraw.html"><i data-lucide="banknote" aria-hidden="true"></i>Withdraw</a>
+    <a href="./refer.html"><i data-lucide="gift" aria-hidden="true"></i>Refer &amp; Earn</a>
+    <a href="./cards.html"><i data-lucide="wallet-cards" aria-hidden="true"></i>Cards</a>
+    <a href="./index.html#complaints"><i data-lucide="life-buoy" aria-hidden="true"></i>Help</a>
+    <a href="./sign-in.html" data-logout><i data-lucide="log-out" aria-hidden="true"></i>Sign out</a>
+  </nav>
+
+  <main class="page-wrap" id="main">
+    <div class="page-head">
+      <p class="eyebrow">Move money</p>
+      <h1>Transfer funds</h1>
+      <p>Available balance: <strong data-balance>$4,280.64</strong>. Demo transfers deduct from your local balance instantly.</p>
+    </div>
+
+    <div class="grid-main-side">
+      <section class="card" aria-labelledby="transfer-title">
+        <h2 id="transfer-title">New transfer</h2>
+        <p class="muted">All fields are required except the note. Account numbers must be exactly 10 digits.</p>
+        <form id="transfer-form" class="form-grid" novalidate>
+          <label>Recipient full name
+            <input id="t-name" name="name" type="text" autocomplete="off" minlength="2" required placeholder="e.g. Adaeze Okafor" />
+          </label>
+          <label>Account number (10 digits)
+            <input id="t-acct" name="account" type="text" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required placeholder="0123456789" />
+            <span class="hint">Numbers only, exactly 10 digits.</span>
+          </label>
+          <label>Destination bank
+            <select id="t-bank" name="bank" required>
+              <option value="">Choose a bank</option>
+              <option>Vicboss Bank</option>
+              <option>GTBank</option>
+              <option>Access Bank</option>
+              <option>First Bank</option>
+              <option>UBA</option>
+              <option>Zenith Bank</option>
+              <option>OPay</option>
+              <option>Moniepoint</option>
+            </select>
+          </label>
+          <label>Amount (USD)
+            <input id="t-amount" name="amount" type="number" min="1" max="100000" step="0.01" required placeholder="250.00" />
+          </label>
+          <label>Note (optional)
+            <input id="t-note" name="note" type="text" maxlength="120" placeholder="e.g. Rent support" />
+          </label>
+          <button class="btn btn-dark btn-block" type="submit"><i data-lucide="send" aria-hidden="true"></i>Send transfer</button>
+          <p class="form-status" id="transfer-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="success-banner" id="transfer-success" role="status">
+          <i data-lucide="circle-check" aria-hidden="true"></i>
+          <span>Transfer completed. Your receipt is ready below.</span>
+        </div>
+
+        <div class="receipt" id="transfer-receipt" aria-label="Transfer receipt">
+          <h3>Transfer receipt</h3>
+          <dl id="receipt-details"></dl>
+          <div class="share-row">
+            <a class="btn btn-dark" id="receipt-whatsapp" href="https://wa.me/2347079057773" target="_blank" rel="noopener noreferrer"><i data-lucide="message-circle" aria-hidden="true"></i>Share receipt on WhatsApp</a>
+            <a class="btn btn-outline" href="./dashboard.html"><i data-lucide="layout-dashboard" aria-hidden="true"></i>Back to dashboard</a>
+          </div>
+        </div>
+      </section>
+
+      <aside style="display:grid;gap:18px">
+        <section class="card" aria-labelledby="limits-title">
+          <span class="card-icon"><i data-lucide="gauge" aria-hidden="true"></i></span>
+          <h2 id="limits-title">Limits &amp; fees</h2>
+          <ul class="side-list">
+            <li><i data-lucide="circle-check" aria-hidden="true"></i><span><strong>Demo limit:</strong> $1 – $100,000 per transfer, capped by your balance.</span></li>
+            <li><i data-lucide="circle-check" aria-hidden="true"></i><span><strong>Fees:</strong> no demo fees. Real banks may charge transfer fees.</span></li>
+            <li><i data-lucide="circle-check" aria-hidden="true"></i><span><strong>Timing:</strong> demo transfers are instant and stored on this device.</span></li>
+          </ul>
+        </section>
+        <section class="card" aria-labelledby="safety-title">
+          <span class="card-icon"><i data-lucide="shield-check" aria-hidden="true"></i></span>
+          <h2 id="safety-title">Security tips</h2>
+          <ul class="side-list">
+            <li><i data-lucide="lock-keyhole" aria-hidden="true"></i><span>Confirm the recipient name and digits before sending.</span></li>
+            <li><i data-lucide="lock-keyhole" aria-hidden="true"></i><span>Never share PINs, passwords or OTP codes with anyone.</span></li>
+            <li><i data-lucide="lock-keyhole" aria-hidden="true"></i><span>Report anything unfamiliar via <a href="https://wa.me/2347079057773" target="_blank" rel="noopener noreferrer"><strong>WhatsApp support</strong></a>.</span></li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="./index.html"><img src="./public/logo.svg" alt="" aria-hidden="true" /><span>Vicboss Bank</span></a>
+        <p class="footer-copy">A modern bank frontend concept with a human point of view.</p>
+        <div class="footer-contact">
+          <a href="https://wa.me/2347079057773" target="_blank" rel="noopener noreferrer"><i data-lucide="message-circle" aria-hidden="true"></i>WhatsApp: +234 707 905 7773</a>
+          <a href="tel:+2347079057773"><i data-lucide="phone" aria-hidden="true"></i>+234 707 905 7773</a>
+          <a href="mailto:88victorchris@gmail.com"><i data-lucide="mail" aria-hidden="true"></i>88victorchris@gmail.com</a>
+        </div>
+      </div>
+      <div class="footer-column"><h3>Explore</h3><div class="footer-links"><a href="./dashboard.html">Dashboard</a><a href="./transfer.html">Transfer</a><a href="./withdraw.html">Withdraw</a><a href="./cards.html">Cards</a></div></div>
+      <div class="footer-column"><h3>Company</h3><div class="footer-links"><a href="./index.html#story">Our approach</a><a href="./refer.html">Refer &amp; Earn</a><a href="./index.html#support">Contact</a></div></div>
+      <div class="footer-column"><h3>Connect</h3><div class="footer-links"><a href="./index.html#complaints">Help centre</a><a href="https://wa.me/2347079057773" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="mailto:88victorchris@gmail.com">Email</a></div></div>
+    </div>
+    <div class="footer-legal">© 2026 Vicboss Bank. Frontend concept. Not a banking service.</div>
+  </footer>
+  <script src="./src/js/backend-client.js"></script>
+  <script src="./src/js/banking.js"></script>
+  <script>
+    (function () {
+      var form = document.getElementById('transfer-form');
+      var status = document.getElementById('transfer-status');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        status.className = 'form-status';
+        var name = document.getElementById('t-name').value.trim();
+        var acct = document.getElementById('t-acct').value.trim();
+        var bank = document.getElementById('t-bank').value;
+        var amount = parseFloat(document.getElementById('t-amount').value);
+        var note = document.getElementById('t-note').value.trim();
+        if (name.length < 2) { fail('Enter the recipient full name.'); return; }
+        if (!/^[0-9]{10}$/.test(acct)) { fail('Account number must be exactly 10 digits.'); return; }
+        if (!bank) { fail('Choose a destination bank.'); return; }
+        if (!isFinite(amount) || amount <= 0) { fail('Enter an amount greater than zero.'); return; }
+        var bal = window.VicbossBank.getBalance();
+        if (amount > bal) { fail('Insufficient balance. Available: ' + window.VicbossBank.formatMoney(bal) + '.'); return; }
+        var label = 'Transfer to ' + name + ' (' + bank + ' …' + acct.slice(-4) + ')' + (note ? ' — ' + note : '');
+        // BACKEND-FIRST: backend owns the ledger; fall back to local demo ledger offline.
+        var payload = { recipient: name, accountNumber: acct, bank: bank, amount: amount, note: note };
+        var finish = function (entry) {
+        status.textContent = 'Transfer of ' + window.VicbossBank.formatMoney(amount) + ' to ' + name + ' completed.';
+        status.classList.add('success');
+        document.getElementById('transfer-success').classList.add('is-visible');
+        var ref = String(entry.id || ('tx-' + Date.now())).toUpperCase();
+        document.getElementById('receipt-details').innerHTML =
+          '<dt>Reference</dt><dd>' + ref + '</dd>' +
+          '<dt>Recipient</dt><dd>' + escapeHtml(name) + '</dd>' +
+          '<dt>Account</dt><dd>' + escapeHtml(acct) + ' (' + escapeHtml(bank) + ')</dd>' +
+          '<dt>Amount</dt><dd>' + window.VicbossBank.formatMoney(amount) + '</dd>' +
+          '<dt>Date</dt><dd>' + new Date(entry.date).toLocaleString() + '</dd>' +
+          '<dt>New balance</dt><dd>' + window.VicbossBank.formatMoney(window.VicbossBank.getBalance()) + '</dd>';
+        var msg = ['Vicboss Bank transfer receipt', 'Reference: ' + ref, 'To: ' + name, 'Account: ' + acct + ' (' + bank + ')', 'Amount: ' + window.VicbossBank.formatMoney(amount), note ? 'Note: ' + note : null].filter(Boolean).join('\n');
+        document.getElementById('receipt-whatsapp').href = 'https://wa.me/2347079057773?text=' + encodeURIComponent(msg);
+        document.getElementById('transfer-receipt').classList.add('is-visible');
+        if (window.lucide) window.lucide.createIcons();
+        form.reset();
+        };
+        // Try backend first when signed in; otherwise use local ledger.
+        try {
+          if (window.VicbossBackend && window.VicbossBackend.token && window.VicbossBank.addTxViaBackend) {
+            window.VicbossBank.addTxViaBackend('transfer', payload).then(function (data) {
+              var tx = (data && data.transaction) || window.VicbossBank.addTx('debit', label);
+              finish(tx);
+            }).catch(function (err) {
+              if (err && /Insufficient|required|digits/i.test(err.message || '')) { fail(err.message); return; }
+              finish(window.VicbossBank.addTx('debit', amount, label));
+            });
+            return;
+          }
+        } catch (e) {}
+        finish(window.VicbossBank.addTx('debit', amount, label));
+      });
+      function fail(msg) { status.textContent = msg; status.classList.add('error'); }
+      function escapeHtml(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Withdraw demo funds via ATM, bank branch or USSD with Vicboss Bank." />
+  <meta name="theme-color" content="#123c35" />
+  <link rel="icon" type="image/svg+xml" href="./public/favicon.svg" />
+  <link rel="stylesheet" href="./src/css/banking.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.468.0"></script>
+  <title>Withdraw | Vicboss Bank</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <a class="brand" href="./index.html" aria-label="Vicboss Bank home">
+      <img src="./public/logo.svg" alt="" aria-hidden="true" />
+      <span>Vicboss Bank</span>
+    </a>
+    <nav class="primary-nav" aria-label="Banking navigation">
+      <a href="./index.html"><i data-lucide="house" aria-hidden="true"></i>Home</a>
+      <a href="./dashboard.html"><i data-lucide="layout-dashboard" aria-hidden="true"></i>Dashboard</a>
+      <a href="./transfer.html"><i data-lucide="arrow-left-right" aria-hidden="true"></i>Transfer</a>
+      <a href="./withdraw.html" class="active" aria-current="page"><i data-lucide="banknote" aria-hidden="true"></i>Withdraw</a>
+      <a href="./refer.html"><i data-lucide="gift" aria-hidden="true"></i>Refer &amp; Earn</a>
+      <a href="./cards.html"><i data-lucide="wallet-cards" aria-hidden="true"></i>Cards</a>
+      <a href="./index.html#complaints"><i data-lucide="life-buoy" aria-hidden="true"></i>Help</a>
+    </nav>
+    <div class="header-actions">
+      <span class="user-chip"><i data-lucide="wallet" aria-hidden="true"></i><span data-balance>$4,280.64</span></span>
+      <a class="btn-signout" href="./sign-in.html" data-logout><i data-lucide="log-out" aria-hidden="true"></i><span>Sign out</span></a>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="Open menu"><i data-lucide="menu" aria-hidden="true"></i></button>
+    </div>
+  </header>
+  <nav class="mobile-nav" data-mobile-nav aria-label="Mobile banking navigation">
+    <a href="./index.html"><i data-lucide="house" aria-hidden="true"></i>Home</a>
+    <a href="./dashboard.html"><i data-lucide="layout-dashboard" aria-hidden="true"></i>Dashboard</a>
+    <a href="./transfer.html"><i data-lucide="arrow-left-right" aria-hidden="true"></i>Transfer</a>
+    <a href="./withdraw.html" class="active"><i data-lucide="banknote" aria-hidden="true"></i>Withdraw</a>
+    <a href="./refer.html"><i data-lucide="gift" aria-hidden="true"></i>Refer &amp; Earn</a>
+    <a href="./cards.html"><i data-lucide="wallet-cards" aria-hidden="true"></i>Cards</a>
+    <a href="./index.html#complaints"><i data-lucide="life-buoy" aria-hidden="true"></i>Help</a>
+    <a href="./sign-in.html" data-logout><i data-lucide="log-out" aria-hidden="true"></i>Sign out</a>
+  </nav>
+
+  <main class="page-wrap" id="main">
+    <div class="page-head">
+      <p class="eyebrow">Take out cash</p>
+      <h1>Withdraw funds</h1>
+      <p>Available balance: <strong data-balance>$4,280.64</strong>. Demo withdrawals are validated against your balance and recorded locally.</p>
+    </div>
+
+    <div class="grid-main-side">
+      <section class="card" aria-labelledby="withdraw-title">
+        <h2 id="withdraw-title">New withdrawal</h2>
+        <p class="muted">Choose a method and confirm the details. Amounts must be greater than zero and within your balance.</p>
+        <form id="withdraw-form" class="form-grid" novalidate>
+          <label>Amount (USD)
+            <input id="w-amount" name="amount" type="number" min="1" max="100000" step="0.01" required placeholder="100.00" />
+          </label>
+          <label>Method
+            <select id="w-method" name="method" required>
+              <option value="">Choose a method</option>
+              <option value="ATM">ATM withdrawal</option>
+              <option value="Bank branch">Bank branch</option>
+              <option value="USSD">USSD code</option>
+            </select>
+          </label>
+          <label>Source account
+            <select id="w-account" name="account" required>
+              <option value="">Choose an account</option>
+              <option>Savings …4021</option>
+              <option>Checking …8804</option>
+            </select>
+          </label>
+          <button class="btn btn-dark btn-block" type="submit"><i data-lucide="banknote" aria-hidden="true"></i>Confirm withdrawal</button>
+          <p class="form-status" id="withdraw-status" role="status" aria-live="polite"></p>
+        </form>
+        <div class="success-banner" id="withdraw-success" role="status">
+          <i data-lucide="circle-check" aria-hidden="true"></i>
+          <span id="withdraw-success-text">Withdrawal completed.</span>
+        </div>
+      </section>
+
+      <aside style="display:grid;gap:18px">
+        <section class="card" aria-labelledby="atm-title">
+          <span class="card-icon"><i data-lucide="map-pin" aria-hidden="true"></i></span>
+          <h2 id="atm-title">ATM locator</h2>
+          <div class="atm-box">
+            <strong>Demo placeholder</strong>
+            <span>Nearby ATMs would appear on a live map here. For this frontend concept, use any branch ATM and keep your receipt.</span>
+            <span>Example: 12 Marina Road Branch — Open 24/7 (illustrative).</span>
+          </div>
+        </section>
+        <section class="card" aria-labelledby="wnote-title">
+          <span class="card-icon"><i data-lucide="shield-check" aria-hidden="true"></i></span>
+          <h2 id="wnote-title">Security notes</h2>
+          <ul class="side-list">
+            <li><i data-lucide="eye-off" aria-hidden="true"></i><span>Shield the keypad and take your card immediately.</span></li>
+            <li><i data-lucide="bell-ring" aria-hidden="true"></i><span>Turn on instant alerts so every withdrawal notifies you.</span></li>
+            <li><i data-lucide="phone" aria-hidden="true"></i><span>Need help? Call <a href="tel:+2347079057773"><strong>+234 707 905 7773</strong></a>.</span></li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="./index.html"><img src="./public/logo.svg" alt="" aria-hidden="true" /><span>Vicboss Bank</span></a>
+        <p class="footer-copy">A modern bank frontend concept with a human point of view.</p>
+        <div class="footer-contact">
+          <a href="https://wa.me/2347079057773" target="_blank" rel="noopener noreferrer"><i data-lucide="message-circle" aria-hidden="true"></i>WhatsApp: +234 707 905 7773</a>
+          <a href="tel:+2347079057773"><i data-lucide="phone" aria-hidden="true"></i>+234 707 905 7773</a>
+          <a href="mailto:88victorchris@gmail.com"><i data-lucide="mail" aria-hidden="true"></i>88victorchris@gmail.com</a>
+        </div>
+      </div>
+      <div class="footer-column"><h3>Explore</h3><div class="footer-links"><a href="./dashboard.html">Dashboard</a><a href="./transfer.html">Transfer</a><a href="./withdraw.html">Withdraw</a><a href="./cards.html">Cards</a></div></div>
+      <div class="footer-column"><h3>Company</h3><div class="footer-links"><a href="./index.html#story">Our approach</a><a href="./refer.html">Refer &amp; Earn</a><a href="./index.html#support">Contact</a></div></div>
+      <div class="footer-column"><h3>Connect</h3><div class="footer-links"><a href="./index.html#complaints">Help centre</a><a href="https://wa.me/2347079057773" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="mailto:88victorchris@gmail.com">Email</a></div></div>
+    </div>
+    <div class="footer-legal">© 2026 Vicboss Bank. Frontend concept. Not a banking service.</div>
+  </footer>
+  <script src="./src/js/backend-client.js"></script><script src="./src/js/banking.js"></script>
+  <script>
+    (function () {
+      var form = document.getElementById('withdraw-form');
+      var status = document.getElementById('withdraw-status');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        status.className = 'form-status';
+        var amount = parseFloat(document.getElementById('w-amount').value);
+        var method = document.getElementById('w-method').value;
+        var account = document.getElementById('w-account').value;
+        if (!isFinite(amount) || amount <= 0) { fail('Enter an amount greater than zero.'); return; }
+        if (!method) { fail('Choose a withdrawal method.'); return; }
+        if (!account) { fail('Choose a source account.'); return; }
+        var bal = window.VicbossBank.getBalance();
+        if (amount > bal) { fail('Insufficient balance. Available: ' + window.VicbossBank.formatMoney(bal) + '.'); return; }
+        var label = 'Withdrawal via ' + method + ' (' + account + ')';
+        var finish = function () {
+        status.textContent = 'Withdrawal of ' + window.VicbossBank.formatMoney(amount) + ' via ' + method + ' completed.';
+        status.classList.add('success');
+        document.getElementById('withdraw-success-text').textContent =
+          'Withdrawal of ' + window.VicbossBank.formatMoney(amount) + ' via ' + method + ' completed. New balance: ' + window.VicbossBank.formatMoney(window.VicbossBank.getBalance()) + '.';
+        document.getElementById('withdraw-success').classList.add('is-visible');
+        if (window.lucide) window.lucide.createIcons();
+        form.reset();
+        };
+        // BACKEND-FIRST: backend owns the ledger; fall back to local demo ledger offline.
+        try {
+          if (window.VicbossBackend && window.VicbossBackend.token && window.VicbossBank.addTxViaBackend) {
+            window.VicbossBank.addTxViaBackend('withdraw', { amount: amount, method: method, account: account }).then(function () { finish(); }).catch(function (err) {
+              if (err && /Insufficient|required/i.test(err.message || '')) { fail(err.message); return; }
+              window.VicbossBank.addTx('debit', amount, label); finish();
+            });
+            return;
+          }
+        } catch (e) {}
+        window.VicbossBank.addTx('debit', amount, label);
+        finish();
+      });
+      function fail(msg) { status.textContent = msg; status.classList.add('error'); }
+    })();
+  </script>
+</body>
+</html>

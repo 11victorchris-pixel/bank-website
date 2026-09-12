@@ -3,70 +3,121 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; connect-src 'self'; upgrade-insecure-requests" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; img-src 'self' https://images.unsplash.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' https://unpkg.com; connect-src 'self'; upgrade-insecure-requests" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta name="description" content="Sign in securely to your Vicboss Bank account." />
+    <meta name="description" content="Sign in or create your Vicboss Bank demo account." />
     <meta name="theme-color" content="#123c35" />
     <link rel="icon" type="image/svg+xml" href="./public/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="./src/css/sign-in.css" />
+    <script src="https://unpkg.com/lucide@0.468.0"></script>
     <title>Sign in | Vicboss Bank</title>
   </head>
   <body>
     <main class="auth-page">
       <section class="auth-visual" aria-label="Vicboss Bank welcome">
-        <img class="auth-building" src="./public/bank-building.svg" alt="Modern bank building exterior" />
+        <img class="auth-building" src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1200&q=85" alt="People discussing financial plans at a table" />
         <a class="auth-brand" href="./index.html">
           <img src="./public/logo.svg" alt="" aria-hidden="true" />
           <span>Vicboss Bank</span>
         </a>
         <div class="visual-copy">
+          <p class="eyebrow">Demo access gate</p>
           <h1>A clearer view of what is yours.</h1>
-          <p>Manage your accounts, move money, and keep your goals in sight from one calm, secure place.</p>
+          <p>Sign in or create a demo account to explore Vicboss Bank. Your details stay in this browser only.</p>
+          <ul class="visual-points">
+            <li><i data-lucide="shield-check" aria-hidden="true"></i><span>Demo-only passwords, hashed before storage</span></li>
+            <li><i data-lucide="wallet" aria-hidden="true"></i><span>One calm place for accounts and goals</span></li>
+            <li><i data-lucide="messages-square" aria-hidden="true"></i><span>Reach a human on WhatsApp anytime</span></li>
+          </ul>
         </div>
-        <p class="visual-note">Banking built for real life.</p>
+        <div class="visual-footer">
+          <p class="visual-note">Banking built for real life.</p>
+          <div class="visual-contacts">
+            <a href="tel:+2347079057773"><i data-lucide="phone" aria-hidden="true"></i><span>+234 707 905 7773</span></a>
+            <a href="mailto:88victorchris@gmail.com"><i data-lucide="mail" aria-hidden="true"></i><span>88victorchris@gmail.com</span></a>
+          </div>
+        </div>
       </section>
 
       <section class="auth-panel" aria-labelledby="sign-in-title">
         <div class="auth-form-wrap">
-          <h2 id="sign-in-title">Sign in to your account.</h2>
-          <p class="auth-intro">Share your details with our team to continue to Vicboss Bank.</p>
-          <form id="sign-in-form">
+          <div class="auth-badge"><i data-lucide="lock-keyhole" aria-hidden="true"></i><span>Secure demo gate</span></div>
+          <h2 id="sign-in-title">Sign in or create your account.</h2>
+          <p class="auth-intro">Signing in is <strong>optional</strong> — you can <a href="./index.html">continue browsing as a guest</a>. Use the same email to sign back in on this device. Demo passwords need at least 8 characters and are stored only as a SHA-256 hash, never as plain text.</p>
+          <form id="sign-in-form" novalidate>
             <label for="sign-in-name">Full name</label>
-            <input id="sign-in-name" name="name" type="text" autocomplete="name" required />
-            <label for="sign-in-email">Email address</label>
-            <input id="sign-in-email" name="email" type="email" autocomplete="email" required />
-            <label for="sign-in-phone">Phone number</label>
-            <input id="sign-in-phone" name="phone" type="tel" autocomplete="tel" required />
-            <label for="sign-in-reason">Reason for contacting us</label>
-            <select id="sign-in-reason" name="reason" required>
-              <option value="">Choose a reason</option>
-              <option>Open an account</option>
-              <option>Ask a question</option>
-              <option>Get help with an existing account</option>
-              <option>Make a complaint</option>
-            </select>
-            <label for="sign-in-time">Preferred contact time</label>
-            <select id="sign-in-time" name="contactTime" required>
-              <option value="">Choose a time</option>
-              <option>Morning</option>
-              <option>Afternoon</option>
-              <option>Evening</option>
-            </select>
-            <label for="sign-in-message">Message</label>
-            <textarea id="sign-in-message" name="message" rows="3" maxlength="500" placeholder="How can we help?" required></textarea>
-            <div class="form-options">
-              <span>Your details stay on this device unless you choose to send them.</span>
+            <div class="field-wrap">
+              <i data-lucide="user" aria-hidden="true"></i>
+              <input id="sign-in-name" name="name" type="text" autocomplete="name" placeholder="Adaeze Okafor" required minlength="2" />
             </div>
-            <button class="auth-button" type="submit">Sign in</button>
-            <button class="whatsapp-button" id="send-whatsapp" type="button">Send details on WhatsApp</button>
+            <label for="sign-in-email">Email address</label>
+            <div class="field-wrap">
+              <i data-lucide="at-sign" aria-hidden="true"></i>
+              <input id="sign-in-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+            </div>
+            <label for="sign-in-phone">Phone number</label>
+            <div class="field-wrap">
+              <i data-lucide="phone" aria-hidden="true"></i>
+              <input id="sign-in-phone" name="phone" type="tel" autocomplete="tel" placeholder="+234 ..." required />
+            </div>
+            <div class="field-grid">
+              <div>
+                <label for="sign-in-reason">Reason for contacting us</label>
+                <div class="field-wrap">
+                  <i data-lucide="clipboard-list" aria-hidden="true"></i>
+                  <select id="sign-in-reason" name="reason" required>
+                    <option value="">Choose a reason</option>
+                    <option>Open an account</option>
+                    <option>Ask a question</option>
+                    <option>Get help with an existing account</option>
+                    <option>Make a complaint</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label for="sign-in-time">Preferred contact time</label>
+                <div class="field-wrap">
+                  <i data-lucide="clock" aria-hidden="true"></i>
+                  <select id="sign-in-time" name="contactTime" required>
+                    <option value="">Choose a time</option>
+                    <option>Morning</option>
+                    <option>Afternoon</option>
+                    <option>Evening</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <label for="sign-in-password">Password <span class="label-hint">min. 8 characters, demo only</span></label>
+            <div class="field-wrap password-wrap">
+              <i data-lucide="key-round" aria-hidden="true"></i>
+              <input id="sign-in-password" name="password" type="password" autocomplete="current-password" placeholder="At least 8 characters" required minlength="8" />
+              <button class="password-toggle" id="password-toggle" type="button" aria-label="Show password" aria-pressed="false">
+                <i data-lucide="eye" aria-hidden="true"></i>
+              </button>
+            </div>
+            <label for="sign-in-message">Message</label>
+            <div class="field-wrap field-wrap-area">
+              <i data-lucide="message-circle" aria-hidden="true"></i>
+              <textarea id="sign-in-message" name="message" rows="3" maxlength="500" placeholder="How can we help?" required></textarea>
+            </div>
+            <div class="form-options">
+              <span><i data-lucide="info" aria-hidden="true"></i> Your details stay on this device unless you choose to send them.</span>
+            </div>
+            <button class="auth-button" type="submit" id="sign-in-submit"><i data-lucide="log-in" aria-hidden="true"></i><span>Sign in securely</span></button>
+            <button class="whatsapp-button" id="send-whatsapp" type="button"><i data-lucide="message-circle" aria-hidden="true"></i><span>Send details on WhatsApp</span></button>
             <p class="form-status" id="sign-in-status" role="status" aria-live="polite"></p>
           </form>
           <div class="auth-divider"><span>New to Vicboss Bank?</span></div>
-          <a class="outline-button" href="./index.html#banking">Open an account</a>
-          <p class="support-copy">Need help? <a href="https://wa.me/2347079057773" target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a></p>
+          <a class="outline-button" href="./index.html#banking"><i data-lucide="sparkles" aria-hidden="true"></i><span>Open an account</span></a>
+          <a class="outline-button" href="./index.html" style="margin-top:10px"><i data-lucide="arrow-left" aria-hidden="true"></i><span>Continue as guest — no sign-in needed</span></a>
+          <p class="support-copy">Need help? <a href="https://wa.me/2347079057773" target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a> · <a href="tel:+2347079057773">Call us</a> · <a href="mailto:88victorchris@gmail.com">Email us</a></p>
         </div>
       </section>
     </main>
-    <script type="module" src="./src/js/sign-in.js"></script>
+    <script src="./src/js/auth-guard.js"></script>
+    <script src="./src/js/backend-client.js"></script><script src="./src/js/sign-in.js"></script>
+    <script>window.lucide && window.lucide.createIcons();</script>
   </body>
 </html>
